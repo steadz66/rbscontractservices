@@ -1,0 +1,61 @@
+/* Shared shot transitions between service cards and the matching detail page. */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@keyframes shot-in{from{opacity:0;transform:translateY(9px)}}
+@keyframes shot-out{to{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-group(*){animation-duration:.48s;animation-timing-function:cubic-bezier(.21,.72,.22,1)}
+ ::view-transition-old(root){animation:shot-out .21s ease-in both}
+ ::view-transition-new(root){animation:shot-in .33s .08s ease-out both}
+ ::view-transition-image-pair(*){isolation:isolate}
+ ::view-transition-old(*),::view-transition-new(*){object-fit:cover}
+ header .brand{view-transition-name:rbs}
+ @supports not (view-transition-name:shot){body:not(.paused) main{animation:shot-in .35s ease-out}}
+}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+html:has(.paused){scroll-behavior:auto}
+html:has(.paused)::view-transition-group(*),html:has(.paused)::view-transition-old(*),html:has(.paused)::view-transition-new(*){animation:none}
+.brand{perspective:170px}
+.monogram{overflow:visible;transition:filter .4s,transform .5s cubic-bezier(.2,.75,.2,1);filter:drop-shadow(0 0 8px #ff70171c)}
+.brand:hover .monogram,.brand:focus-visible .monogram{filter:drop-shadow(0 0 8px #ff722670)}
+.tower{transform-box:fill-box;transform-origin:center bottom}
+.sky-film,.nightfall,.service-film,.hero:before,.inside .model:before,.card .photo:after{
+ position:absolute;inset:0;pointer-events:none;opacity:0;width:100%;height:100%;object-fit:cover
+}
+.sky-film{object-position:66% 50%;transition:opacity .8s ease;filter:brightness(var(--exposure,1.18)) saturate(1.07)}
+.sky-film.ready,.service-film.ready{opacity:1}
+.scene:has(.ready) img{visibility:hidden;animation-play-state:paused}
+.nightfall{background:linear-gradient(#021737b8,#04152dc9 48%,#030f2850);mix-blend-mode:multiply;opacity:var(--night,0)}
+.hero:before,.inside .model:before,.card .photo:after{
+ content:"";background:radial-gradient(ellipse 340px 230px at var(--beam-x) var(--beam-y),#ffdcb433,transparent);
+ mix-blend-mode:screen;transition:opacity .4s
+}
+.hero:before{z-index:-1}
+.inside .model:before{background:radial-gradient(circle 240px at var(--beam-x) var(--beam-y),#7cbded2b,transparent)}
+.card .photo:after{background:radial-gradient(circle 150px at var(--beam-x) var(--beam-y),#ffe4cc47,transparent)}
+.hero.lit:before,.inside .model.lit:before,.card .photo.lit:after{opacity:1}
+.service-film{transition:opacity .48s ease;object-position:center}
+.card .photo:has(.ready) .effect{opacity:0}
+.modes{display:flex;gap:3px;padding:4px;width:max-content;max-width:100%;border-radius:32px;background:#06111ecc;border:1px solid #a0c5ed3b;margin:0 auto 8px}
+.modes button{display:flex;align-items:center;justify-content:center;font-size:14px;gap:8px;min-height:38px;padding:0 16px;border-radius:26px;font-weight:600;color:#dae6f9}
+.modes svg{width:18px;height:18px}
+.modes [aria-pressed=true]{background:var(--orange);color:#101a26}
+.modes button:hover:not([aria-pressed=true]){background:#ffffff17}
+.stage[data-view=xray]{background:radial-gradient(ellipse at center,#0369a528,transparent 72%)}
+.stage[data-view=xray] .poster{opacity:.12}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.paused) .sys-info:not([hidden]){animation:shot-in .28s ease-out}
+}
+@media(max-width:1020px){.sky-film{object-position:63% center}.modes button{padding:0 13px}}
+@media(max-width:800px){.model{margin-top:14px}.modes{margin-bottom:12px}}
+@media(max-width:670px){
+ .sky-film,.scene img{object-position:46% center}
+ .scene img{animation:none}
+}
+/* The phone poster is the film's first frame. No fade between identical views. */
+@media(max-width:670px) and (prefers-reduced-motion:no-preference){
+ .sky-film[poster]{opacity:1;transition:none}
+}
+@media(max-width:420px){.modes button{padding:0 11px;gap:6px;font-size:13px}.modes svg{width:17px}}
+@media(max-width:347px){.modes button{padding:0 9px;gap:5px}}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.rbscontractservices.co.uk/sitemap.xml

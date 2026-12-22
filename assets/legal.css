@@ -1,0 +1,59 @@
+.policy-head{background:var(--navy);color:white;padding-block:clamp(44px,5vw,86px)}
+.policy-head h1{font-size:clamp(44px,5.6vw,94px);text-wrap:balance}
+.policy-head .lead{max-width:62ch;margin-top:20px;text-wrap:pretty}
+.policy-date{margin-top:20px;font-size:14px;color:#c4cfdd}
+.policy-layout{display:grid;grid-template-columns:minmax(245px,1fr) minmax(0,2.65fr);align-items:start;gap:clamp(40px,7vw,112px);padding-block:clamp(46px,5.5vw,88px)}
+.policy-index{position:sticky;top:calc(var(--head) + 28px);max-height:calc(100dvh - var(--head) - 60px);overflow:auto}
+.policy-index details{display:none}
+.policy-index ol{list-style:none;margin:0;padding:0}
+.policy-index a{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:640;line-height:1.4}
+.policy-index a:focus-visible{outline-offset:-3px}
+.policy-index a span,.policy-copy h2 span{white-space:nowrap;overflow-wrap:normal;flex:none;color:#ac3b0b;font-weight:700;font-size:14px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.policy-index a:hover,.policy-copy a:hover{color:#a83809}
+.policy-copy{font-size:clamp(17px,1.22vw,20px);color:#394c60;font-weight:425;line-height:1.68;max-width:74ch;overflow-wrap:anywhere}
+.policy-copy section+section{margin-top:42px;border-top:1px solid var(--line);padding-top:40px}
+.policy-copy section:focus{outline:none}
+.policy-copy h2{display:flex;align-items:baseline;gap:16px;font-size:clamp(28px,2.4vw,40px);letter-spacing:-.04em;color:var(--ink);line-height:1.13;text-wrap:pretty}
+.policy-copy strong,.policy-copy a{color:var(--ink);font-weight:680}
+.policy-copy p,.policy-copy ul{margin-top:17px}
+.policy-copy a[href^="tel:"]{white-space:nowrap}
+.policy-copy a[href^="mailto:"]{display:inline-block;max-width:100%;vertical-align:bottom}
+@media(max-width:355px){.policy-copy a[href^="mailto:"]{font-size:15px}}
+.policy-copy a{text-decoration:underline;text-decoration-color:#bf420d;text-underline-offset:4px}
+.policy-copy ul{list-style:disc;padding-left:1.15em}
+.policy-copy li+li{margin-top:12px}
+.policy-copy li::marker{color:#af3d09}
+.policy-copy blockquote{padding:18px 22px;background:var(--pale);margin:20px 0 0;border-left:3px solid var(--orange);font-size:.94em}
+.policy-copy .policy-other{display:inline-flex;align-items:center;gap:16px;margin-top:36px;min-height:48px}
+.policy-other svg{color:#b63b06}
+@media(max-width:900px){
+ .policy-layout{display:block;padding-block:22px 62px}
+ .policy-index{position:static;max-height:none;overflow:visible;margin-bottom:30px}
+ .policy-index>div{display:none}
+ .policy-index details{display:block}
+ .policy-index summary{padding:14px 0}
+ .policy-copy section+section{padding-top:30px;margin-top:30px}
+ .policy-copy h2{gap:11px}
+}
+@media(max-width:540px){
+ .policy-head h1{font-size:clamp(38px,11vw,52px)}
+ .policy-head .lead{font-size:16px}
+ .policy-copy{font-size:16px}
+ .policy-copy h2{font-size:26px}
+ .policy-copy blockquote{padding:14px}
+}
+@media print{
+ @page{margin:16mm}
+ header,footer,.policy-index,.ask-launch,.policy-copy .policy-other,.skip{display:none!important}
+ .policy-head,.policy-head .lead,.policy-date,.policy-copy,.policy-copy a,.policy-copy strong,.policy-copy h2,.policy-copy h2 span{background:white;color:#000}
+ .wrap{width:100%}
+ .policy-layout,.policy-head{display:block;padding:0}
+ .policy-head{margin-bottom:20pt}
+ .policy-head h1{font-size:24pt}
+ .policy-head .lead,.policy-date,.policy-copy{font-size:10.5pt;line-height:1.4;max-width:none}
+ .policy-copy h2{break-after:avoid;font-size:16pt}
+ .policy-copy p,.policy-copy li{orphans:3;widows:3}
+ .policy-copy p,.policy-copy li+li,.policy-copy ul{margin-top:7pt}
+ .policy-copy section+section{margin-top:12pt;padding-top:12pt}
+ .policy-copy blockquote{break-inside:avoid}
+}

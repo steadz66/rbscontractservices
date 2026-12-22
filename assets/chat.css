@@ -1,0 +1,172 @@
+/* Positioned alongside the skyline controls, then docked while scrolling. */
+.ask-launch{position:fixed;z-index:6;display:flex;align-items:center;justify-content:center;gap:10px;bottom:max(20px,env(safe-area-inset-bottom));right:22px;background:var(--navy);color:white;box-shadow:0 6px 25px #03122136,0 1px 4px #03122124;border:1px solid #ffffff68;border-radius:32px;min-height:54px;padding:0 21px;line-height:1;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.ask-launch svg{color:var(--orange)}
+.ask-launch:hover{transform:translateY(-3px);color:var(--orange)}
+@media(min-width:801px){
+ .home.chat-on .scene-tools{right:163px}
+ .ask-launch.at-hero{position:absolute;bottom:34px;right:0;backdrop-filter:blur(14px);background:#071422df}
+ .ask-launch:not(.at-hero):not(:hover):not(:focus-visible){padding:0;width:56px;height:56px}
+ .ask-launch:not(.at-hero):not(:hover):not(:focus-visible) span{display:none}
+}
+.foot-end{padding-right:70px}
+#rbs-chat{margin:0;position:fixed;inset:auto 24px max(22px,env(safe-area-inset-bottom)) auto;color:var(--ink);padding:0;border:0;width:min(411px,calc(100vw - 28px));height:min(616px,calc(100dvh - 44px));max-height:none;max-width:none;border-radius:20px;background:#f3f6fa;box-shadow:0 18px 66px #04122438,0 1px 5px #04122440;overflow:hidden;overscroll-behavior:contain}
+#rbs-chat::backdrop{background:#03122638}
+body:has(#rbs-chat[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ #rbs-chat[open]{animation:enter .23s ease-out}
+ #ask-log>div{animation:enter .2s ease-out}
+}
+.ask-panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;letter-spacing:-.01em;font-size:15px;line-height:1.48}
+.ask-panel button svg,.ask-phone svg,#ask-options svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.ask-top{display:flex;align-items:center;background:var(--navy);color:white;padding:18px 12px 18px 22px;gap:3px}
+.ask-logo{width:35px;height:35px;margin-right:10px;color:var(--orange)}
+.ask-top h2{letter-spacing:-.03em;font-size:21px;line-height:1.1}
+#ask-kind{display:block;font-size:12px;font-weight:500;color:#c8d5e3;margin-top:3px}
+.ask-top button,#ask-form button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;flex:none}
+#ask-reset{margin-left:auto}
+.ask-top button:hover{background:#ffffff20}
+.ask-scroll{overflow:auto;overscroll-behavior:contain;padding:22px 18px 16px;scrollbar-width:thin}
+#ask-log>div{padding:13px 16px;border-radius:16px 16px 16px 4px;background:white;box-shadow:0 1px 3px #09233e0c;border:1px solid #dee5ed;width:fit-content;max-width:95%;overflow-wrap:anywhere;white-space:pre-line}
+#ask-log>div+div{margin-top:13px}
+#ask-log .visitor{margin-left:auto;background:#13273c;color:white;border:0;max-width:88%;border-radius:16px 16px 4px 16px}
+#ask-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+#ask-options:empty{margin:0}
+#ask-options button,#ask-options a{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.25;font-size:14px;font-weight:650;padding:11px 14px;border-radius:22px;border:1px solid #bcc9d5;background:white;color:var(--ink);min-height:42px;text-align:left}
+#ask-options svg{width:16px;height:16px}
+#ask-options .primary{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+#ask-options :is(a,button):hover{border-color:#e75b1b;background:#fff1e9}
+#ask-options.welcome{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ask-options.welcome button{flex-direction:column;gap:12px;align-items:flex-start;border-radius:13px;font-size:14px;padding:15px;border-color:#d8e1ea}
+#ask-options.welcome button:hover{border-color:#e75b1b}
+#ask-options.welcome svg{width:22px;height:22px;color:#c7480e}
+.ask-compose{background:white;border-top:1px solid #dfe6ed;padding:13px 18px 0}
+#ask-notice{font-size:12px;font-weight:500;color:#526175;line-height:1.4;margin-bottom:10px}
+#ask-form{display:flex;align-items:center;gap:4px;background:#f6f8fa;border:1px solid #c7d1db;border-radius:14px;padding:5px;margin:0}
+#ask-form:focus-within{border-color:#d54a08;box-shadow:0 0 0 2px #ff692b27}
+#ask-text{font-size:16px;min-width:0;margin:0;padding:8px 9px;background:none;border:none;outline:none;font-weight:500}
+#ask-text::placeholder{color:#626f80}
+#ask-form button{background:var(--orange);border-radius:10px;color:var(--navy)}
+#rbs-chat.keyboard-open .ask-compose{padding:6px 12px}
+#rbs-chat.keyboard-open .ask-top{padding-block:4px}
+#rbs-chat.keyboard-open .ask-phone{display:none}
+#rbs-chat.keyboard-open #ask-notice{margin-bottom:4px}
+#rbs-chat.keyboard-open .ask-scroll{padding-block:8px}
+#rbs-chat.short-viewport .ask-top{padding:0 6px}
+#rbs-chat.short-viewport .ask-logo,#rbs-chat.short-viewport #ask-kind,#rbs-chat.short-viewport #ask-notice{display:none}
+#rbs-chat.short-viewport .ask-top h2{font-size:16px;margin-left:8px}
+#ask-form button:disabled{background:#e0e6ed;color:#45566a;cursor:default}
+.ask-phone{display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;font-size:13px;color:#4f6071}
+.ask-phone strong{color:var(--ink)}
+.ask-phone svg{height:15px;width:15px;color:#c44409}
+.ask-phone:hover strong{text-decoration:underline}
+@media(max-width:800px){
+ .ask-launch{width:55px;height:55px;min-height:0;right:15px;bottom:max(15px,env(safe-area-inset-bottom));padding:0}
+ .ask-launch span{display:none}
+ body:has(#nav.open) .ask-launch{visibility:hidden}
+ .home.chat-on .scene-tools{right:72px;left:auto}
+ .foot-end{padding-right:58px;font-size:12px}
+ #rbs-chat{right:14px;bottom:14px}
+}
+@media(max-width:670px){
+ .home.chat-on .scene-tools{left:0;right:64px;gap:8px}
+ .foot-end{padding:22px 0 90px}
+}
+@media(max-width:520px){
+ #rbs-chat{inset:auto 0 0;width:100%;height:min(680px,94dvh);border-radius:22px 22px 0 0}
+ .ask-top{padding:15px 10px 15px 18px}
+ .ask-scroll{padding:18px 15px}
+ .ask-compose{padding:11px 14px env(safe-area-inset-bottom)}
+ #ask-options.welcome button{padding:13px;font-size:13px}
+}
+@media(max-height:520px){
+ #rbs-chat{height:100dvh;bottom:0;border-radius:0}
+ .ask-top{padding:5px 10px}
+ .ask-scroll{padding:12px}
+ .ask-compose{padding:6px 12px}
+ #ask-notice{margin-bottom:5px}
+ .ask-phone{min-height:30px}
+}
+@media(max-width:670px){
+ .home.chat-on .scene-tools{right:0}
+ .ask-launch.at-hero{position:absolute;bottom:21px;right:0;width:48px;height:48px}
+ .home.chat-on .hero-content:has(.at-hero) .scene-tools{right:61px}
+ .home.chat-on .scene-tools{justify-content:flex-start;gap:16px}
+}
+@media(max-width:1100px) and (min-width:671px){
+ .home.chat-on .scene-tools{bottom:22px;right:76px}
+ .ask-launch.at-hero{right:0;bottom:16px;width:54px;padding:0}
+ .ask-launch.at-hero span{display:none}
+}
+
+/* Keep the assistant clear of input fields and the email and copy actions. */
+#quote-help{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap;margin-top:8px}
+#quote-help a,#quote-help .ask-launch{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:700;min-height:44px}
+#quote-help .ask-launch{position:static;z-index:auto;width:auto;height:auto;background:none;color:var(--ink);border:0;border-radius:0;box-shadow:none;padding:0;transform:none}
+#quote-help .ask-launch span{display:inline}
+#quote-help :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+#quote-help svg{width:19px;height:19px;color:#bc420c}
+#quote-help .ask-launch svg path+path{stroke:white}
+#quote-help+form{margin-top:14px}
+@media(max-width:360px){
+ #quote-help{gap:0 14px}
+ #quote-help a,#quote-help .ask-launch{font-size:14px;gap:5px}
+}
+#rbs-chat.safety .ask-phone{display:none}
+#rbs-chat .sms-preview{font-size:14px;background:#f2f5f8;border-left:3px solid var(--orange);padding:10px 12px;margin-top:12px;border-radius:5px;white-space:pre-line;user-select:text}
+.fee-note{display:block;margin-top:8px;color:var(--sub);font-size:13px}
+#ask-options.welcome .pricing{grid-column:1/-1;grid-row:1;flex-direction:row;align-items:center;justify-content:flex-start;background:var(--navy);color:white;padding:10px 14px;min-height:46px}
+#ask-options.welcome .pricing svg{color:var(--orange)}
+#ask-options.welcome .pricing:after{content:'→';margin-left:auto;font-size:19px}
+#ask-options.welcome .pricing:hover{background:#243b54}
+#ask-options .primary:hover{color:var(--navy)}
+#ask-options .rate-menu{width:100%;min-width:0;border:1px solid #cbd7e3;border-radius:14px;background:white;overflow:hidden}
+#ask-options .rate-menu :is(.rate-head,button){width:100%;display:grid;grid-template-columns:minmax(0,1fr) 62px 66px;gap:5px;align-items:center;padding:9px 12px;line-height:1.25;text-align:right;font-variant-numeric:tabular-nums}
+#ask-options .rate-menu .rate-head{background:var(--navy);color:white;font-size:12px;font-weight:650}
+#ask-options .rate-menu button{min-height:46px;border:0;border-top:1px solid #e1e8ef;border-radius:0;font-weight:650}
+#ask-options .rate-menu span:first-child{text-align:left;overflow-wrap:anywhere}
+#ask-options .rate-menu button span:last-child{font-weight:500}
+#ask-options .rate-menu button:is(:hover,:focus-visible,:active){background:#fff1e9;box-shadow:inset 4px 0 var(--orange)}
+#ask-options .rate-menu button:focus-visible{outline-offset:-3px}
+@media(max-width:360px){
+ #rbs-chat:has(.rate-menu) #ask-log>div:last-child{font-size:14px;line-height:1.36;max-width:100%;padding:10px 12px}
+ #ask-options .rate-menu :is(.rate-head,button){padding-inline:9px;gap:3px}
+ #ask-options .rate-menu button{font-size:13px}
+}
+
+/* Keep Ask RBS clear of the rates and legal text. */
+.actions #ask-rbs{position:static;width:auto;height:auto;min-height:46px;padding:0 18px;font-size:15px;border-radius:6px;box-shadow:none;border:1px solid #ffffff8a;background:transparent}
+.actions #ask-rbs span{display:inline;white-space:nowrap}
+.actions #ask-rbs svg{width:21px}
+.actions #ask-rbs:not([hidden])+.btn{display:none}
+@media(max-width:800px){
+ .actions #ask-rbs{min-height:42px;padding-inline:14px;font-size:14px;gap:8px}
+}
+@media(max-width:375px){
+ .actions #ask-rbs{padding-inline:10px;font-size:13px;gap:6px}
+}
+
+/* Reserve space below the two homepage actions for the chat and motion controls. */
+@media(max-width:670px) and (max-height:670px){
+ .home .hero-content{min-height:100svh;padding-top:calc(var(--head) + 32px);padding-bottom:92px}
+}
+/* Keep the draft in place while either document opens in a new tab. */
+.ask-policies{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:18px;margin-top:3px}
+.ask-policies a{display:grid;place-items:center;position:relative;min-height:44px;color:#233448;font-size:13px;font-weight:680;line-height:1.25;text-align:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#bb400c}
+.ask-policies a+a:before{content:"";position:absolute;left:-10px;top:22%;height:56%;width:1px;background:#becad6}
+.ask-policies a:hover{color:#a83809}
+.keyboard-open .ask-policies a{min-height:28px}
+
+/* Keep safety advice and emergency numbers together in short landscape windows. */
+@media(max-height:420px){
+ #rbs-chat .ask-scroll{padding-block:8px}
+ #rbs-chat .ask-top{padding-block:2px}
+ #rbs-chat.safety #ask-log>div:last-child{padding-block:8px;max-width:100%}
+ #rbs-chat.safety #ask-options{margin-top:8px}
+}
+@media(min-width:520px) and (max-height:420px){
+ #rbs-chat{right:0;width:min(100%,660px)}
+ .ask-compose{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;padding:0 12px 6px}
+ #ask-notice{display:grid;grid-template-columns:1fr minmax(244px,48%);gap:12px;align-items:center;grid-column:1/-1;margin-bottom:0}
+ .ask-policies{margin:0}
+ #rbs-chat:is(.safety,.keyboard-open) #ask-form{grid-column:1/-1}
+}
