@@ -16,6 +16,8 @@ export const prices=Object.fromEntries(Object.entries(rates).map(([id,item])=>[i
 }]));
 const gbp=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
 export const money=p=>gbp.format(p/100).replace(/\.00$/,'');
+// Use the same booking terms in the assistant, payment request and Stripe.
+export const arrivalNotice='We cannot guarantee your requested time slot. A message, purchase order (PO) or advance payment alone does not reserve a particular time. Our office confirms attendance separately.';
 export const hours='Monday to Friday, 8am–5pm UK time';
 export const extras='We bill materials and extra time separately. We only add parking and congestion charges where they apply at your site.';
 export const outOfHours='Out of hours, please contact the office on 07762 014724 for the rate.';

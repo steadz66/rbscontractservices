@@ -1,3 +1,4 @@
+import {paymentPanel,privatePaymentText} from './assistant-payment.mjs';
 import {beginEnquiry} from './enquiry.mjs';
 import {safety,smsLink,beginProblemCall} from './reception.mjs';
 import {pricePanel} from './checkout.mjs';
@@ -67,7 +68,30 @@ function rateRows(choices){
   if(group.childElementCount>1)options.append(group);
   return other;
 }
+let clearPayment;
+function busy(){
+  return input.value.trim()||state.call||state.enquiry||state.step||state.brief||dialog.classList.contains('safety');
+}
+function endPayment(){
+  if(!clearPayment)return;
+  clearPayment();
+  clearPayment=null;
+  options.replaceChildren();
+  if(!dialog.open)log.replaceChildren();
+  else draw(greeting(state),true);
+}
+function openPayment(token){
+  if(busy())return;
+  clearPayment?.();
+  input.blur();
+  options.classList.remove('welcome');
+  clearPayment=paymentPanel(options,token,endPayment);
+}
+dialog.addEventListener('close',endPayment);
+addEventListener('pagehide',endPayment);
 function draw(reply,welcome=false) {
+  clearPayment?.();
+  clearPayment=null;
   const latest=line(reply.text);
   input.placeholder=reply.postcode?'Site postcode':reply.site?'Site postcode or town':reply.time?'Preferred day and time':'Type a message…';
   input.setAttribute('aria-label',input.placeholder);
@@ -85,6 +109,15 @@ function draw(reply,welcome=false) {
   }
   options.classList.toggle('welcome',welcome);
   if(reply.checkout)pricePanel(options,reply.service,false);
+  const mainMenu=reply.options.some(([,a])=>a==='urgent')&&reply.options.some(([,a])=>a==='pricing');
+  if((welcome||reply.rateMenu||reply.checkout||mainMenu)&&!busy()){
+    const pay=document.createElement('button');
+    pay.type='button';
+    pay.className='visit-start';
+    pay.append(symbol('pricing'),'Pay for a visit');
+    pay.onclick=()=>{if(input.value.trim())input.focus();else openPayment()};
+    options.append(pay);
+  }
   const choices=reply.rateMenu?rateRows(reply.options):reply.options;
   for(const [label,action] of choices) {
     const external=action==='sms'||/^(\/|tel:|mailto:)/.test(action);
@@ -119,11 +152,21 @@ function ask(text,action='') {
   if(!text.trim())return;
   input.value='';
   send.disabled=true;
+  if(privatePaymentText(text)){
+    const alert=safety(text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim());
+    if(alert)delete state.call;
+    draw(alert||{text:'Please use the private payment form in Ask RBS. Leave payment codes and card details out of the conversation.',options:[['Prices & payment','pricing'],['Call RBS','tel:+447762014724']]});
+    return;
+  }
   // Keep likely card numbers out of the chat log, model and SMS draft.
   if(/(?:\d[ -]*){13,}/.test(text)){
     const alert=safety(text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim());
     if(alert)delete state.call;
     draw(alert||{text:'Please leave card details out of chat. Can you send your question again without the number?',options:[['Call RBS','tel:+447762014724']]});
+    return;
+  }
+  if(!action&&!busy()&&/^(?:please |i (?:want|need) to |how (?:can|do) i )?(?:pay(?: now| for (?:my |a )?(?:visit|appointment|call.out|booking|first hour))?|payment (?:link|code)|open checkout)[.!?]?$/i.test(text)){
+    openPayment();
     return;
   }
   line(text,true);
@@ -257,11 +300,17 @@ document.body.classList.add('chat-on');
 launch.hidden=false;
 
 function openChatLink(){
+  if(location.hash==='#pay'||location.hash.startsWith('#pay=')){
+    const token=location.hash==='#pay'?undefined:location.hash.slice(5);
+    history.replaceState(history.state,'',location.pathname+location.search);
+    if(!dialog.open)launch.click();
+    openPayment(token);
+    return;
+  }
   if(location.hash!=='#ask'&&location.hash!=='#prices')return;
   if(!dialog.open)launch.click();
   // A bookmarked link should never replace a draft or hazard warning.
-  if(location.hash!=='#prices'||input.value||state.call||state.enquiry||state.step||state.brief||
-     dialog.classList.contains('safety')||options.querySelector('.rate-menu')||log.lastElementChild?.querySelector('.sms-preview'))return;
+  if(location.hash!=='#prices'||clearPayment||busy()||options.querySelector('.rate-menu')||log.lastElementChild?.querySelector('.sms-preview'))return;
   ask('Prices & payment','pricing');
 }
 addEventListener('hashchange',openChatLink);

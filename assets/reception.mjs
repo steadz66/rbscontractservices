@@ -1,4 +1,4 @@
-import {priceAnswer,outOfHours,prices,extras} from './rates.mjs';
+import {priceAnswer,outOfHours,prices,extras,arrivalNotice} from './rates.mjs?payment=1';
 // Urgent conversations always stay on the device. Only the visitor can send a text.
 export const pricing=['Prices & payment','pricing'];
 export const mobile = '+447762014724';
@@ -137,7 +137,7 @@ function policyAnswer(q){
   if(/\b(terms and conditions|terms of service|your terms|booking terms|t and cs)\b/.test(q))
     return reply('Here are our terms for quotes, call-outs and cancellations. The office can explain how they apply to a specific job.',[['Terms & conditions','/terms/'],call]);
   if(/\b(guarantee\w*|promis\w*|reserved?|secure\w*|confirm\w*)\b/.test(q)&&/\b(slot|time|arrival|attendance|appointment|booking)\b/.test(q))
-    return reply('We can’t guarantee a requested slot. Existing bookings and overruns can affect arrival. The office checks availability with you. A purchase order or payment alone doesn’t reserve a time.',[call,['Booking terms','/terms/#availability']]);
+    return reply(arrivalNotice+' Existing bookings, earlier jobs running over and travel conditions can affect when an engineer is available.',[call,['Booking terms','/terms/#availability']]);
   if(/\b(fixed quote|binding estimate|is (?:an?|the|your) estimate|estimate (?:change|go up)|quote (?:change|fixed))\b/.test(q))
     return reply('An estimate can change after inspection. A fixed quote covers the agreed work. We’ll explain changes and get your agreement before extra work or costs.',[['Quotes & estimates','/terms/#quotes'],call]);
 }
@@ -202,7 +202,7 @@ export function callout(state,raw,q,action,place,topic){
     active.phase='postcode';
     return postcodePrompt('What’s the full UK postcode for the site? No street address needed.');
   }
-  const timePrompt=()=>reply('When would you prefer us to attend? For example, Monday at 10am. I’ll add your preference to the text. Existing bookings and overruns mean we can’t guarantee a slot. Our office will confirm availability.',[['No preference','clear-time'],call,cancel],{time:true});
+  const timePrompt=()=>reply('When would you prefer us to attend? For example, Monday at 10am. Your preference will be included in the request. '+arrivalNotice,[['No preference','clear-time'],call,cancel],{time:true});
   if(action==='time'){
     active.phase='time';
     return timePrompt();
