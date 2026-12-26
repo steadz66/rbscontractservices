@@ -1,0 +1,53 @@
+/* Keep the contact action and urgent number reachable beside the chat composer. */
+#rbs-chat .rbs-contact-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:7px 0}
+#rbs-chat #send-rbs,#rbs-chat .rbs-send :is(button[type=submit],.rbs-send-result button){background:var(--navy);color:white;border-radius:10px;font-weight:700;min-height:44px;font-size:14px;padding:9px 14px}
+#rbs-chat #send-rbs:hover,#rbs-chat .rbs-send-result button:hover{background:#253e59}
+#rbs-chat .rbs-contact-row .ask-phone{flex:1;min-height:44px;font-size:13px;line-height:1.25;gap:6px}
+#rbs-chat .rbs-contact-row .ask-phone strong{white-space:nowrap}
+#rbs-chat .rbs-contact-row .ask-phone svg{flex-shrink:0}
+#rbs-chat.safety .rbs-contact-row{display:none}
+#rbs-chat .rbs-send{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);background:#fff;font-size:14px;line-height:1.45;letter-spacing:-.01em;overflow-wrap:anywhere}
+#rbs-chat .rbs-send-head{display:grid;grid-template-columns:1fr auto 1fr;color:white;background:var(--navy);align-items:center;gap:4px;padding:9px 13px}
+#rbs-chat .rbs-send-head h2{font-size:19px;letter-spacing:-.025em}
+#rbs-chat .rbs-send-head button{display:flex;justify-self:start;align-items:center;gap:6px;font-size:14px;font-weight:600;min-height:44px;min-width:44px}
+#rbs-chat .rbs-send-head [data-close]{justify-self:end;justify-content:center;font-size:27px;font-weight:400}
+#rbs-chat .rbs-send-head span{color:var(--orange);font-size:26px;line-height:1}
+#rbs-chat #rbs-enquiry{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0;margin:0}
+#rbs-chat .rbs-send-body,#rbs-chat .rbs-send-result{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding:14px;padding:16px 18px;background:#f3f6fa}
+#rbs-chat .rbs-send p{margin:0;color:#46596d;font-size:13px}
+#rbs-chat .rbs-send :is(p,[role=alert]) a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c44409}
+#rbs-chat .rbs-send-phone{display:flex;justify-content:center;align-items:center;min-height:44px;margin:10px 0;padding:7px;color:#8b330c;background:#fff2e9;border:1px solid #f7d4c2;font-weight:700;border-radius:10px;text-align:center}
+#rbs-chat .rbs-send fieldset{padding:0;border:0;margin:0;min-width:0}
+#rbs-chat .rbs-send label{font-size:14px;margin:0 0 12px}
+#rbs-chat .rbs-send :is(input,select,textarea){margin-top:4px;min-height:44px;border-radius:9px;font-size:16px;line-height:1.4;padding:9px 11px}
+#rbs-chat .rbs-send .rbs-send-check{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;margin:-7px 0 6px}
+#rbs-chat .rbs-send input[type=checkbox]{width:20px;min-height:20px;flex:none;accent-color:var(--navy);margin:0;padding:0}
+#rbs-chat .rbs-send-actions{display:grid;gap:6px;background:white;border-top:1px solid var(--line);padding:10px 16px max(9px,env(safe-area-inset-bottom));box-shadow:0 -4px 12px #09142106;text-align:center}
+#rbs-chat .rbs-send-actions p{font-size:12px}
+#rbs-chat .rbs-send button[type=submit]{background:var(--orange);color:var(--navy);font-size:15px}
+#rbs-chat .rbs-send button[type=submit]:hover{background:#ff814b}
+#rbs-chat .rbs-send button[type=submit]:disabled{color:#586776;background:#e8edf2;cursor:default}
+#rbs-chat .rbs-send-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#rbs-chat .rbs-send-choices a{display:grid;place-items:center;color:var(--ink);font-weight:700;border:1px solid #bcc9d5;border-radius:10px;min-height:44px}
+#rbs-chat .rbs-send-choices a:hover{background:#fff4ed;border-color:#c44409}
+#rbs-chat .rbs-send [role=alert]{color:#842d0a;background:#fff0e9;font-size:13px;font-weight:600;text-align:left;border-radius:8px;padding:8px}
+#rbs-chat .rbs-send-result{display:grid;align-content:start;gap:14px;padding:26px 20px}
+#rbs-chat .rbs-send-result p{font-size:15px}
+#rbs-chat .rbs-send-result strong{color:var(--navy)}
+@media(max-height:500px),(min-width:520px) and (max-height:590px){
+ #rbs-chat .rbs-send-head{padding-block:2px}
+ #rbs-chat #rbs-enquiry{display:block;overflow:auto;scroll-padding-block:10px}
+ #rbs-chat .rbs-send-body{overflow:visible}
+ #rbs-chat .ask-compose{display:block}
+ #rbs-chat .rbs-contact-row{padding-block:3px}
+}
+#rbs-chat.keyboard-open #rbs-enquiry{display:block;overflow:auto;scroll-padding-block:10px}
+#rbs-chat.keyboard-open .rbs-send-body{overflow:visible}
+#rbs-chat.keyboard-open .rbs-send-head{padding-block:2px}
+#rbs-chat.keyboard-open .rbs-contact-row{padding-bottom:0}
+#rbs-chat.keyboard-open #send-rbs{flex:1}
+#rbs-chat.short-viewport .rbs-contact-row{display:none}
+#rbs-chat #rbs-enquiry.rbs-blocked{display:grid;overflow:hidden}
+#rbs-chat #rbs-enquiry.rbs-blocked .rbs-send-body{overflow:auto}
+#rbs-chat .rbs-blocked .rbs-send-actions :is(button,p){display:none}
+#rbs-chat .rbs-blocked .rbs-send-actions{max-height:48dvh;overflow:auto}

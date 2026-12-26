@@ -4,6 +4,8 @@ import {safety,smsLink,beginProblemCall} from './reception.mjs';
 import {pricePanel} from './checkout.mjs';
 import {prices,money} from './rates.mjs';
 import {newChat, greeting, respond} from './guide.mjs';
+import {installEnquiry} from './send-rbs.mjs';
+export const directEnabled=false;
 const get = id => document.getElementById(id);
 const launch=get('ask-rbs'), dialog=get('rbs-chat'), form=get('ask-form'), input=get('ask-text');
 const log=get('ask-log'), options=get('ask-options'), send=form.querySelector('button');
@@ -69,13 +71,15 @@ function rateRows(choices){
   return other;
 }
 let clearPayment;
+const contact=installEnquiry({dialog,input,form,directEnabled,readState:()=>state});
 function busy(){
-  return input.value.trim()||state.call||state.enquiry||state.step||state.brief||dialog.classList.contains('safety');
+  return contact.open||input.value.trim()||state.call||state.enquiry||state.step||state.brief||dialog.classList.contains('safety');
 }
 function endPayment(){
   if(!clearPayment)return;
   clearPayment();
   clearPayment=null;
+  contact.payment(false);
   options.replaceChildren();
   if(!dialog.open)log.replaceChildren();
   else draw(greeting(state),true);
@@ -84,6 +88,7 @@ function openPayment(token){
   if(busy())return;
   clearPayment?.();
   input.blur();
+  contact.payment(true);
   options.classList.remove('welcome');
   clearPayment=paymentPanel(options,token,endPayment);
 }
@@ -92,14 +97,16 @@ addEventListener('pagehide',endPayment);
 function draw(reply,welcome=false) {
   clearPayment?.();
   clearPayment=null;
+  contact.payment(false);
   const latest=line(reply.text);
-  input.placeholder=reply.postcode?'Site postcode':reply.site?'Site postcode or town':reply.time?'Preferred day and time':'Type a message…';
+  input.placeholder=reply.postcode?'Site postcode':reply.site?'Site postcode or town':reply.time?'Preferred day and time':'Ask the assistant…';
   input.setAttribute('aria-label',input.placeholder);
   input.autocapitalize=reply.postcode?'characters':'sentences';
   input.autocomplete=reply.postcode?'postal-code':'off';
   options.replaceChildren();
   const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   get('rbs-chat').classList.toggle('safety',!!reply.alert);
+  if(reply.alert)contact.reset();
   if(reply.alert)input.blur();
   if(reply.draft){
     const draft=document.createElement('div');
@@ -170,6 +177,7 @@ function ask(text,action='') {
     return;
   }
   line(text,true);
+  if(!action)contact.remember(text);
   const reply=respond(state,text,action);
   if(!action||reply.postcode||reply.time||matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
   else input.blur();
@@ -215,6 +223,7 @@ if(quoteForm){
   }catch{}
 }
 function restart(){
+  contact.reset();
   state=newChat(location.pathname);
   log.replaceChildren();
   input.value='';
@@ -230,7 +239,7 @@ function sizePanel(){
   dialog.style.height=keyboard?vp.height+'px':'';
   dialog.style.top=keyboard?vp.offsetTop+'px':'';
   dialog.style.bottom=keyboard?'auto':'';
-  if(keyboard)scroll.scrollTop=scroll.scrollHeight;
+  if(keyboard&&!contact.open)scroll.scrollTop=scroll.scrollHeight;
 }
 window.visualViewport?.addEventListener('resize',sizePanel);
 window.visualViewport?.addEventListener('scroll',sizePanel);
@@ -264,6 +273,7 @@ for(const link of document.querySelectorAll('[data-enquire]')){
     const sameDraft=urgent ? state.call?.problem===issue : state.enquiry?.issue===issue;
     if(sameDraft&&state.service===id){launch.click();return}
     if((state.call||state.brief||input.value.trim())&&!confirm('Start a new enquiry? This will replace your current draft.'))return;
+    contact.reset();
     state=newChat();log.replaceChildren();input.value='';send.disabled=true;
     dialog.showModal();sizePanel();
     if(issue)line(issue,true);
